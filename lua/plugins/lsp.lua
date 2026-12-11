@@ -79,8 +79,7 @@ return {
 
       mason_lspconfig.setup({ ensure_installed = ensure_installed })
 
-      local function on_attach(client, bufnr)
-        if client.name == "copilot" then return end
+      local function on_attach(_, bufnr)
         require("keymaps").lsp(bufnr)
       end
 

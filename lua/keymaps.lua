@@ -442,26 +442,8 @@ function M.plugin_cmp()
   end
 
   local function cmp_cr(fallback)
-    if cmp.visible() then
-      local confirm_opts = {
-        select = false,
-        behavior = cmp.ConfirmBehavior.Insert,
-      }
-
-      local is_insert_mode = function() return vim.api.nvim_get_mode().mode:sub(1, 1) == "i" end
-      if is_insert_mode() then -- prevent overwriting brackets
-        confirm_opts.behavior = cmp.ConfirmBehavior.Insert
-      end
-
-      local entry = cmp.get_selected_entry()
-      local is_copilot = entry and entry.source.name == "copilot"
-      if is_copilot then confirm_opts.behavior = cmp.ConfirmBehavior.Replace end
-
-      if cmp.confirm(confirm_opts) then
-        return -- success, exit early
-      end
-    end
-    fallback() -- if not exited early, always fallback
+    if cmp.visible() and cmp.confirm({ select = false, behavior = cmp.ConfirmBehavior.Insert }) then return end
+    fallback()
   end
 
   return cmp.mapping.preset.insert({

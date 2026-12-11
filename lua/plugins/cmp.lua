@@ -1,42 +1,5 @@
 return {
   {
-    "zbirenbaum/copilot.lua",
-    cmd = "Copilot",
-    build = ":Copilot auth",
-    event = { "InsertEnter" },
-    opts = {
-      filetypes = {
-        go = true,
-        rust = true,
-        c = true,
-        cpp = true,
-        lua = true,
-        python = true,
-        ["*"] = false,
-      },
-      suggestion = { enabled = false },
-      panel = { enabled = false },
-    },
-    config = function(_, opts) require("copilot").setup(opts) end,
-  },
-
-  {
-    "zbirenbaum/copilot-cmp",
-    after = { "copilot.lua" },
-    opts = {},
-    config = function(_, opts) require("copilot_cmp").setup(opts) end,
-  },
-
-  {
-    "jonahgoldwastaken/copilot-status.nvim",
-    dependencies = { "copilot.lua" },
-    event = "LazyFile",
-    opts = {
-      debug = true,
-    },
-  },
-
-  {
     "hrsh7th/nvim-cmp",
     dependencies = {
       "hrsh7th/cmp-buffer",
@@ -78,7 +41,6 @@ return {
               luasnip = "[S]",
               buffer = "[B]",
               path = "[P]",
-              copilot = "",
             })[entry.source.name]
             item.abbr = string.sub(item.abbr, 1, 32)
             return item
@@ -98,7 +60,6 @@ return {
           path = 1,
         },
         sources = cmp.config.sources({
-          { name = "copilot", group_index = 2, max_item_count = 2 },
           {
             name = "nvim_lsp",
             group_index = 1,
