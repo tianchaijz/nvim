@@ -23,27 +23,6 @@ return {
   },
 
   {
-    "ggandor/flit.nvim",
-    enabled = true,
-    dependencies = { "ggandor/leap.nvim" },
-    keys = function()
-      local ret = {}
-      for _, key in ipairs({ "f", "F", "t", "T" }) do
-        ret[#ret + 1] = { key, mode = { "n", "x", "o" }, desc = key }
-      end
-      return ret
-    end,
-    opts = {
-      multiline = false,
-      labeled_modes = "nx",
-      opts = {
-        safe_labels = vim.split("qjklhbnmzytg,;ASDFQWERLKJPOIUXCVMNHYTGB", ""),
-      },
-    },
-    config = function(_, opts) require("flit").setup(opts) end,
-  },
-
-  {
     "smoka7/hop.nvim",
     lazy = false,
     event = "VeryLazy",
