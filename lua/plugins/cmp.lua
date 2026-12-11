@@ -4,7 +4,6 @@ return {
     dependencies = {
       "hrsh7th/cmp-buffer",
       "hrsh7th/cmp-path",
-      "hrsh7th/cmp-nvim-lsp",
       "hrsh7th/cmp-nvim-lua",
       -- TODO: lispkind
       { "saadparwaiz1/cmp_luasnip", dependencies = { "L3MON4D3/LuaSnip" } },
@@ -37,7 +36,6 @@ return {
           fields = { "kind", "abbr", "menu" },
           format = function(entry, item)
             item.menu = ({
-              nvim_lsp = "[L]",
               luasnip = "[S]",
               buffer = "[B]",
               path = "[P]",
@@ -54,24 +52,11 @@ return {
           expand = function(args) luasnip.lsp_expand(args.body) end,
         },
         duplicates = {
-          nvim_lsp = 1,
           luasnip = 1,
           buffer = 1,
           path = 1,
         },
         sources = cmp.config.sources({
-          {
-            name = "nvim_lsp",
-            group_index = 1,
-            entry_filter = function(entry)
-              local kind = require("cmp.types.lsp").CompletionItemKind[entry:get_kind()]
-              if kind == "Field" then
-                local text = entry:get_insert_text()
-                if text:find("^_nvim_") then return false end
-              end
-              return true
-            end,
-          },
           { name = "buffer", group_index = 1 },
           { name = "luasnip", group_index = 1 },
           { name = "path", group_index = 1 },

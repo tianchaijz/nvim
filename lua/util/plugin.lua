@@ -11,8 +11,7 @@ initial rendering.
 
 Previously when you opened a file directly like nvim foo.lua,
 then Neovim triggers BufReadPost events before VimEnter.
-This is annoying, since in our case lsp-config,
-treesitter and others would block showing the actual file.
+Loading treesitter at that point would delay showing the file.
 
 The new change renders the file as fast as possible and right after that loads
 any file-based plugins.

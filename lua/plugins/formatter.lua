@@ -19,7 +19,6 @@ end
 return {
   {
     "stevearc/conform.nvim",
-    dependencies = { "williamboman/mason.nvim" },
     config = function()
       local opts = {
         format = {
@@ -47,12 +46,8 @@ return {
             require_cwd = true,
           },
         },
-        format_on_save = {
-          lsp_fallback = true,
-        },
-        format_after_save = {
-          lsp_fallback = true,
-        },
+        format_on_save = {},
+        format_after_save = {},
       }
 
       require("conform").setup(opts)

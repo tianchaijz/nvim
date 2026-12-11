@@ -1,13 +1,17 @@
 return {
-  "ray-x/go.nvim",
-  priority = 1,
-  dependencies = { -- optional packages
-    "ray-x/guihua.lua",
-    "neovim/nvim-lspconfig",
-    "nvim-treesitter/nvim-treesitter",
+  {
+    "stevearc/aerial.nvim",
+    opts = {
+      backends = { "treesitter", "markdown", "man" },
+      layout = {
+        min_width = 30,
+        max_width = { 50, 0.25 },
+        default_direction = "prefer_left",
+      },
+    },
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+    },
+    config = function(_, opts) require("aerial").setup(opts) end,
   },
-  config = function() require("go").setup() end,
-  event = { "CmdlineEnter" },
-  ft = { "go", "gomod" },
-  build = [[:lua require("go.install").update_all_sync()]], -- if you need to install/update all binaries
 }

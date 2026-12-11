@@ -2,7 +2,6 @@
 -- https://github.com/NvChad/NvChad/blob/v2.0/lua/core/mappings.lua
 -- https://github.com/LunarVim/Neovim-from-scratch/blob/master/lua/user/whichkey.lua
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
--- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/lsp/keymaps.lua
 -- https://github.com/zbirenbaum/zvim-lazy/blob/master/lua/utils/mappings.lua
 -- https://github.com/jonahgoldwastaken/dotfiles/blob/main/.config/nvim/lua/plugins/editor.lua
 
@@ -41,11 +40,9 @@ function M._which_key()
     ["<leader>e"] = { name = "+explorer" },
     ["<leader>g"] = { name = "+git" },
     ["<leader>h"] = { name = "+help/hlighlight" },
-    ["<leader>l"] = { name = "+lsp" },
     ["<leader>s"] = { name = "+search" },
     ["<leader>t"] = { name = "+toggle" },
     ["<leader>w"] = { name = "+windows" },
-    ["<leader>x"] = { name = "+diagnostics/quickfix" },
     ["<leader>S"] = { name = "+session" },
     ["<leader><tab>"] = { name = "+tabs" },
   }
@@ -302,62 +299,6 @@ M.plugin_gitsigns = function(bufnr)
   buf_nmap("<leader>gu", gs.undo_stage_hunk, { desc = "Unstage git hunk" })
   buf_nmap("<leader>gd", gs.diffthis, { desc = "View git diff" })
   buf_nmap("<leader>gD", function() gs.diffthis("~") end, { desc = "Git diff against last commit" })
-end
-
-function M.lsp(bufnr)
-  local lsp = vim.lsp.buf
-  local diag = vim.diagnostic
-  local telescope = require("telescope.builtin")
-
-  local function buf_nmap(lhs, rhs, opts)
-    opts = opts or {}
-    opts.buffer = bufnr
-    nmap(lhs, rhs, opts)
-  end
-
-  local function diag_goto(next, severity)
-    local go = next and diag.goto_next or diag.goto_prev
-    severity = severity and diag.severity[severity] or nil
-    return function() go({ severity = severity }) end
-  end
-
-  -- buf_nmap("gd", lsp.definition, { desc = "Goto definition" })
-  -- buf_nmap("gr", function() lsp.references({}) end, { desc = "Goto References" })
-  -- buf_nmap("gi", lsp.implementation, { desc = "Goto implementation" })
-  -- buf_nmap("<leader>lD", lsp.type_definition, { desc = "Type definition" })
-
-  buf_nmap("<leader>rn", lsp.rename, { desc = "Rename" })
-  buf_nmap("<leader>ca", lsp.code_action, { desc = "Code action" })
-
-  buf_nmap("gd", telescope.lsp_definitions, { desc = "Goto definition" })
-  buf_nmap("gr", telescope.lsp_references, { desc = "Goto References" })
-  buf_nmap("gi", telescope.lsp_implementations, { desc = "Goto implementation" })
-  buf_nmap("<leader>ds", telescope.lsp_document_symbols, { desc = "Document symbols" })
-  buf_nmap("<leader>ws", telescope.lsp_dynamic_workspace_symbols, { desc = "Workspace symbols" })
-
-  buf_nmap("<leader>fd", telescope.diagnostics, { desc = "Find diagnostics" })
-  buf_nmap("<leader>dl", diag.setloclist, { desc = "Open diagnostics list" })
-  buf_nmap("<space>q", vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
-  buf_nmap("<leader>dm", diag.open_float, { desc = "Open floating diagnostic message" })
-  buf_nmap("]d", diag_goto(true), { desc = "Next diagnostic" })
-  buf_nmap("[d", diag_goto(false), { desc = "Prev diagnostic" })
-  buf_nmap("]w", diag_goto(true, "WARN"), { desc = "Next warning" })
-  buf_nmap("[w", diag_goto(false, "WARN"), { desc = "Prev warning" })
-  buf_nmap("]e", diag_goto(true, "ERROR"), { desc = "Next error" })
-  buf_nmap("[e", diag_goto(false, "ERROR"), { desc = "Prev error" })
-
-  -- Lesser used LSP functionality
-  buf_nmap("K", lsp.hover, { desc = "Hover Documentation" })
-  buf_nmap("gD", lsp.declaration, { desc = "Goto declaration" })
-  buf_nmap("gt", telescope.lsp_type_definitions, { desc = "Goto type definitions" })
-  buf_nmap("<leader>lh", lsp.signature_help, { desc = "Signature documentation" })
-  buf_nmap("<leader>wa", vim.lsp.buf.add_workspace_folder, { desc = "Workspace add folder" })
-  buf_nmap("<leader>wr", vim.lsp.buf.remove_workspace_folder, { desc = "Workspace remove folder" })
-  -- stylua: ignore
-  buf_nmap("<leader>wl", function() print(vim.inspect(lsp.list_workspace_folders())) end, { desc = "Workspace list folders" })
-
-  buf_nmap("<space>li", "<cmd>LspInfo<cr>", { desc = "LSP Info" })
-  buf_nmap("<space>lI", "<cmd>Mason<cr>", { desc = "Open Mason" })
 end
 
 function M.plugin_telescope()

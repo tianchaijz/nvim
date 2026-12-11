@@ -44,9 +44,6 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = {
     "man",
     "help",
-    "lspinfo",
-    "null-ls-info",
-    "lsp-installer",
     "notify",
     "NeogitPopup",
     "NeogitStatus",
