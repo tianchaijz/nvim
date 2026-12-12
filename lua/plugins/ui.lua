@@ -1,8 +1,4 @@
 return {
-  -- Used by other plugins
-  { "nvim-lua/plenary.nvim", lazy = true },
-  { "nvim-tree/nvim-web-devicons", lazy = true },
-
   {
     -- Set lualine as statusline
     "nvim-lualine/lualine.nvim",
@@ -34,5 +30,25 @@ return {
     },
   },
 
-  { "numToStr/Comment.nvim", opts = {}, lazy = false },
+  {
+    -- Add indentation guides even on blank lines
+    "lukas-reineke/indent-blankline.nvim",
+    -- See `:help ibl`
+    main = "ibl",
+    opts = function()
+      local highlight = {
+        "CursorColumn",
+        "Whitespace",
+      }
+
+      return {
+        indent = { highlight = highlight, char = "" },
+        whitespace = {
+          highlight = highlight,
+          remove_blankline_trail = false,
+        },
+        scope = { enabled = false },
+      }
+    end,
+  },
 }

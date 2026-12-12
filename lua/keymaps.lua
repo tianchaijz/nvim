@@ -220,14 +220,6 @@ function M._tmux()
   map({ "n", "v" }, "<C-c><C-c>", do_send, { desc = "Send selected text to tmux pane" })
 end
 
-function M._comment()
-  local pkg = require("Comment.api")
-  -- XXX: gcc
-  nmap("<leader>/", function() pkg.toggle.linewise.current() end, { desc = "Toggle comment line" })
-  -- XXX: gbc
-  vmap("<leader>/", function() pkg.toggle.linewise(vim.fn.visualmode()) end, { desc = "Toggle comment for selection" })
-end
-
 function M.plugin_cmp()
   local cmp = require("cmp")
   local luasnip = require("luasnip")
@@ -300,7 +292,6 @@ end
 
 function M.init()
   M._common()
-  M._comment()
   M._paste()
   M._tmux()
 end
