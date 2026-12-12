@@ -21,7 +21,15 @@ return {
   },
 
   config = function(_, opts)
-    require("osc52").setup(opts)
-    require("keymaps").plugin_osc52()
+    local osc52 = require("osc52")
+    osc52.setup(opts)
+    vim.keymap.set("v", "<leader>cy", osc52.copy_visual, { desc = "Copy to system clipboard" })
+    vim.keymap.set("n", "<leader>cy", osc52.copy_operator, { expr = true, desc = "Copy to system clipboard" })
+    vim.keymap.set(
+      "n",
+      "<leader>cr",
+      function() osc52.copy_register('"') end,
+      { desc = "Copy default register to system clipboard" }
+    )
   end,
 }

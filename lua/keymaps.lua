@@ -220,14 +220,6 @@ function M._tmux()
   map({ "n", "v" }, "<C-c><C-c>", do_send, { desc = "Send selected text to tmux pane" })
 end
 
--- Copy to system clipboard
-function M.plugin_osc52()
-  local pkg = require("osc52")
-  vmap("<leader>cy", pkg.copy_visual, { desc = "Copy to system clipboard" })
-  nmap("<leader>cy", pkg.copy_operator, { desc = "Copy to system clipboard" })
-  nmap("<leader>cr", function() pkg.copy_register('"') end, { desc = "Copy default register to system clipboard" })
-end
-
 function M._comment()
   local pkg = require("Comment.api")
   -- XXX: gcc
