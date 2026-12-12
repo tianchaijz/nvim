@@ -104,8 +104,6 @@ do
   set_cursorline("FileType", false, "TelescopePrompt")
 end
 
-vim.o.formatexpr = [[v:lua.require'lazyvim.util.format'.formatexpr()]]
-
 -- /usr/share/nvim/runtime/plugin/
 local disabled_builtins = {
   "netrw",
