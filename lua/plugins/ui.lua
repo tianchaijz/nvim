@@ -1,5 +1,10 @@
 return {
   {
+    "catgoose/nvim-colorizer.lua",
+    opts = { buftypes = { "" } },
+  },
+
+  {
     -- Set lualine as statusline
     "nvim-lualine/lualine.nvim",
     opts = {
