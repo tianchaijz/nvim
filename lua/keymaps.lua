@@ -143,41 +143,6 @@ function M._common()
   nmap("<leader>cl", function() vim.opt.cursorcolumn = not vim.opt.cursorcolumn end, { desc = "Togle cursor column" })
 end
 
-function M._paste()
-  local paste_file = "/tmp/vim_paste"
-
-  local function tee()
-    local text = Util.get_selection()
-    local fd = assert(io.open(paste_file, "w+"))
-    fd:write(text)
-    fd:close()
-
-    Util.notify("Copied to " .. paste_file)
-  end
-
-  local function cat()
-    local fd = io.open(paste_file, "r")
-    if not fd then return end
-    local data = fd:read("*a")
-    fd:close()
-
-    local pos = assert(vim.fn.getpos("."))
-    local row, col = pos[2], pos[3]
-    row = row - 1
-
-    if data:find("\n") then
-      vim.api.nvim_buf_set_lines(0, row, row, false, vim.split(data, "\n"))
-    else
-      local line = vim.fn.getline(".")
-      if col > #line then col = col - 1 end
-      vim.api.nvim_buf_set_text(0, row, col, row, col, { data })
-    end
-  end
-
-  map({ "n", "v" }, ",tee", tee, { desc = "Tee" })
-  nmap(",cat", cat, { desc = "Cat" })
-end
-
 -- https://github.com/jpalardy/vim-slime/blob/db486eaa39f14d130ddf6338aaa02127aa04b272/autoload/slime.vim#L76
 function M._tmux()
   local paste_file = "/tmp/vim_tmux_paste"
@@ -222,7 +187,9 @@ end
 
 function M.init()
   M._common()
-  M._paste()
+  local shared_paste = require("editor.shared_paste")
+  map({ "n", "x" }, ",tee", shared_paste.write, { desc = "Tee" })
+  nmap(",cat", shared_paste.paste, { desc = "Cat" })
   M._tmux()
 end
 
