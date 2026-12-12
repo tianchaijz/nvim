@@ -1,18 +1,12 @@
 return {
-  "navarasu/onedark.nvim",
+  "folke/tokyonight.nvim",
   priority = 1000,
   opts = {
-    style = "darker",
+    style = "moon",
     transparent = true,
-    highlights = {
-      ColorColumn = { fg = "$black", bg = "#ffb928" },
-      CursorColumn = { fg = "$black", bg = "#ffb928" },
-      Visual = { fg = "$bg0", bg = "$yellow" },
-      ["@conceal.markdown_inline"] = { fg = "#ffb928" },
-    },
   },
   config = function(_, opts)
-    require("onedark").setup(opts)
-    require("onedark").load()
+    require("tokyonight").setup(opts)
+    vim.cmd.colorscheme("tokyonight")
   end,
 }
