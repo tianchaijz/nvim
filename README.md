@@ -24,17 +24,19 @@ nix shell nixpkgs#tree-sitter nixpkgs#gcc nixpkgs#curl nixpkgs#gnutar -c nvim
 On startup the config installs missing parsers when `tree-sitter` is on
 `PATH`. To check the CLI version, run `tree-sitter --version`.
 
-## Lua
+## Formatting on save
 
-[StyLua](https://github.com/JohnnyMorganz/StyLua)
+Install the tools for the file types you edit. To inspect the formatters
+available to the current buffer, run `:ConformInfo`.
 
-```
-cargo install stylua
-```
+| File type | Executables |
+| --- | --- |
+| Go | `goimports`, `gofmt` |
+| Rust | `rustfmt` |
+| Lua | `stylua` with a project `stylua.toml` or `.stylua.toml` |
+| C and C++ | `clang-format` |
+| CMake | `cmake-format` |
+| Shell scripts with filetype `sh` | `shfmt`, `shellcheck`, `patch` |
+| TOML | `taplo` |
 
-
-## Bash/Zsh
-
-```
-pip install beautysh
-```
+When available, `codespell` runs for all file types.
