@@ -9,3 +9,7 @@
 *.DS_Store
 *.out
 *.tar.gz
+
+# Vim and Neovim swap and backup files
+*.sw[a-p]
+*~
