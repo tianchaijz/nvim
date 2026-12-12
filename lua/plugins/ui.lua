@@ -37,7 +37,7 @@ return {
     main = "ibl",
     opts = function()
       local highlight = {
-        "CursorColumn",
+        "CursorLine",
         "Whitespace",
       }
 

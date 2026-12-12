@@ -5,6 +5,8 @@ return {
     style = "darker",
     transparent = true,
     highlights = {
+      ColorColumn = { fg = "$black", bg = "#ffb928" },
+      CursorColumn = { fg = "$black", bg = "#ffb928" },
       Visual = { fg = "$bg0", bg = "$yellow" },
     },
   },
