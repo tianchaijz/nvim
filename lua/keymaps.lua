@@ -1,154 +1,112 @@
--- https://github.com/AstroNvim/AstroNvim/blob/main/lua/astronvim/mappings.lua
--- https://github.com/NvChad/NvChad/blob/v2.0/lua/core/mappings.lua
--- https://github.com/LunarVim/Neovim-from-scratch/blob/master/lua/user/whichkey.lua
--- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
--- https://github.com/zbirenbaum/zvim-lazy/blob/master/lua/utils/mappings.lua
--- https://github.com/jonahgoldwastaken/dotfiles/blob/main/.config/nvim/lua/plugins/editor.lua
-
---[[
-|        Mode  | Norm | Ins | Cmd | Vis | Sel | Opr | Term | Lang |
-Command        +------+-----+-----+-----+-----+-----+------+------+
-[nore]map      | yes  |  -  |  -  | yes | yes | yes |  -   |  -   |
-n[nore]map     | yes  |  -  |  -  |  -  |  -  |  -  |  -   |  -   |
-[nore]map!     |  -   | yes | yes |  -  |  -  |  -  |  -   |  -   |
-i[nore]map     |  -   | yes |  -  |  -  |  -  |  -  |  -   |  -   |
-c[nore]map     |  -   |  -  | yes |  -  |  -  |  -  |  -   |  -   |
-v[nore]map     |  -   |  -  |  -  | yes | yes |  -  |  -   |  -   |
-x[nore]map     |  -   |  -  |  -  | yes |  -  |  -  |  -   |  -   |
-s[nore]map     |  -   |  -  |  -  |  -  | yes |  -  |  -   |  -   |
-o[nore]map     |  -   |  -  |  -  |  -  |  -  | yes |  -   |  -   |
-t[nore]map     |  -   |  -  |  -  |  -  |  -  |  -  | yes  |  -   |
-l[nore]map     |  -   | yes | yes |  -  |  -  |  -  |  -   | yes  |
---]]
-
-local Util = require("util")
-
 local map = vim.keymap.set
 local function nmap(lhs, rhs, opts) map("n", lhs, rhs, opts) end
-local function vmap(lhs, rhs, opts) map("v", lhs, rhs, opts) end
 
-local M = {}
+map({ "n", "v" }, "<leader>", "<Nop>")
 
-function M._common()
-  -- Keymaps for better default experience
-  map({ "n", "v" }, "<leader>", "<Nop>")
+-- Save key strokes (now we do not need to press shift to enter command mode).
+map({ "n", "x" }, ";", ":")
+map({ "n", "i", "v" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save file" })
 
-  -- Save key strokes (now we do not need to press shift to enter command mode).
-  map({ "n", "x" }, ";", ":")
-  map({ "n", "i", "v" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save file" })
+nmap("<leader><cr>", "<cmd>noh<cr>", { desc = "Disable search highlight" })
 
-  nmap("<leader><cr>", "<cmd>noh<cr>", { desc = "Disable search highlight" })
+nmap("<esc>", "<cmd>nohlsearch<cr>")
 
-  nmap("<esc>", function()
-    if vim.fn.hlexists("Search") then
-      vim.cmd("nohlsearch")
-    else
-      Util.return_to_normal_mode()
-    end
-  end)
+-- :help g
+map("x", "$", "g_")
+nmap("G", function() vim.cmd([[normal! Gzz]]) end)
+map("v", "G", "G$")
 
-  -- :help g
-  map("x", "$", "g_")
-  nmap("G", function() vim.cmd([[normal! Gzz]]) end)
-  vmap("G", "G$")
+-- Better up/down
+map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true })
+map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true })
 
-  -- Better up/down
-  map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true })
-  map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true })
+-- Navigate windows
+nmap("<C-h>", "<C-w>h", { desc = "Goto left window" })
+nmap("<C-j>", "<C-w>j", { desc = "Goto lower window" })
+nmap("<C-k>", "<C-w>k", { desc = "Goto upper window" })
+nmap("<C-l>", "<C-w>l", { desc = "Goto right window" })
 
-  -- Navigate windows
-  nmap("<C-h>", "<C-w>h", { desc = "Goto left window" })
-  nmap("<C-j>", "<C-w>j", { desc = "Goto lower window" })
-  nmap("<C-k>", "<C-w>k", { desc = "Goto upper window" })
-  nmap("<C-l>", "<C-w>l", { desc = "Goto right window" })
+-- Resize window
+nmap("<A-h>", "<cmd>resize +2<cr>", { desc = "Increase window height" })
+nmap("<A-H>", "<cmd>resize -2<cr>", { desc = "Decrease window height" })
+nmap("<A-w>", "<cmd>vertical resize +2<cr>", { desc = "Increase window width" })
+nmap("<A-W>", "<cmd>vertical resize -2<cr>", { desc = "Decrease window width" })
 
-  -- Resize window
-  nmap("<A-h>", "<cmd>resize +2<cr>", { desc = "Increase window height" })
-  nmap("<A-H>", "<cmd>resize -2<cr>", { desc = "Decrease window height" })
-  nmap("<A-w>", "<cmd>vertical resize +2<cr>", { desc = "Increase window width" })
-  nmap("<A-W>", "<cmd>vertical resize -2<cr>", { desc = "Decrease window width" })
+-- Split window
+nmap("<leader>-", "<C-w>s", { desc = "Split window below" })
+nmap("<leader>|", "<C-w>v", { desc = "Split window right" })
+nmap("<leader>w-", "<C-w>s", { desc = "Split window below" })
+nmap("<leader>w|", "<C-w>v", { desc = "Split window right" })
+nmap("<leader>ww", "<C-w>p", { desc = "Goto other window" })
+nmap("<leader>wd", "<C-w>c", { desc = "Delete window" })
 
-  -- Split window
-  nmap("<leader>-", "<C-w>s", { desc = "Split window below" })
-  nmap("<leader>|", "<C-w>v", { desc = "Split window right" })
-  nmap("<leader>w-", "<C-w>s", { desc = "Split window below" })
-  nmap("<leader>w|", "<C-w>v", { desc = "Split window right" })
-  nmap("<leader>ww", "<C-w>p", { desc = "Goto other window" })
-  nmap("<leader>wd", "<C-w>c", { desc = "Delete window" })
+-- Buffers
+nmap("<S-h>", "<cmd>bprevious<cr>", { desc = "Prev buffer" })
+nmap("<S-l>", "<cmd>bnext<cr>", { desc = "Next buffer" })
+nmap("[b", "<cmd>bprevious<cr>", { desc = "Prev buffer" })
+nmap("]b", "<cmd>bnext<cr>", { desc = "Next buffer" })
+nmap("<leader>bb", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
 
-  -- Buffers
-  nmap("<S-h>", "<cmd>bprevious<cr>", { desc = "Prev buffer" })
-  nmap("<S-l>", "<cmd>bnext<cr>", { desc = "Next buffer" })
-  nmap("[b", "<cmd>bprevious<cr>", { desc = "Prev buffer" })
-  nmap("]b", "<cmd>bnext<cr>", { desc = "Next buffer" })
-  nmap("<leader>bb", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
+-- Navigate tabs
+nmap("]t", vim.cmd.tabnext, { desc = "Next tab" })
+nmap("[t", vim.cmd.tabprevious, { desc = "Previous tab" })
 
-  -- Navigate tabs
-  nmap("]t", vim.cmd.tabnext, { desc = "Next tab" })
-  nmap("[t", vim.cmd.tabprevious, { desc = "Previous tab" })
+map("x", "ss", [[y:%s/<C-r>"/g<left><left>/]], { desc = "Visual substitute" })
 
-  map("x", "ss", [[y:%s/<C-r>"/g<left><left>/]], { desc = "Visual substitute" })
-
-  -- It solves the issue, where you want to delete empty line, but dd will override your last yank.
-  -- [src: https://www.reddit.com/r/neovim/comments/w0jzzv/comment/igfjx5y/]
-  local function smart_dd()
-    if vim.api.nvim_get_current_line():match("^%s*$") then
-      return '"_dd'
-    else
-      return "dd"
-    end
+-- It solves the issue, where you want to delete empty line, but dd will override your last yank.
+-- [src: https://www.reddit.com/r/neovim/comments/w0jzzv/comment/igfjx5y/]
+local function smart_dd()
+  if vim.api.nvim_get_current_line():match("^%s*$") then
+    return '"_dd'
+  else
+    return "dd"
   end
-  map("n", "dd", smart_dd, { expr = true, desc = "Smart deletion" })
+end
+map("n", "dd", smart_dd, { expr = true, desc = "Smart deletion" })
 
-  -- With this you can use > < multiple time for changing indent when you visual selected text.
-  map("v", "<", "<gv", { desc = "Shift lines" })
-  map("v", ">", ">gv", { desc = "Shift lines" })
+-- With this you can use > < multiple time for changing indent when you visual selected text.
+map("v", "<", "<gv", { desc = "Shift lines" })
+map("v", ">", ">gv", { desc = "Shift lines" })
 
-  -- https://github.com/sei40kr/nvimacs/blob/main/plugin/nvimacs.lua
-  map("!", "<C-a>", "<Home>", { desc = "Begin" })
-  map("i", "<C-e>", "<End>", { desc = "End" })
-  map("!", "<C-b>", "<Left>", { desc = "Left" })
-  map("!", "<C-f>", "<Right>", { desc = "Right" })
+-- https://github.com/sei40kr/nvimacs/blob/main/plugin/nvimacs.lua
+map("!", "<C-a>", "<Home>", { desc = "Begin" })
+map("i", "<C-e>", "<End>", { desc = "End" })
+map("!", "<C-b>", "<Left>", { desc = "Left" })
+map("!", "<C-f>", "<Right>", { desc = "Right" })
 
-  -- Kill line
-  map("i", "<C-k>", function()
-    local row, col = unpack(vim.api.nvim_win_get_cursor(0))
-    local line = vim.api.nvim_get_current_line()
-    if line ~= "" then
-      line = line:sub(0, col)
-      vim.api.nvim_buf_set_lines(0, row - 1, row, false, { line })
-    end
-  end, { desc = "Kill line" })
-  map("c", "<C-k>", "<C-f>d$<C-c><End>")
+-- Kill line
+map("i", "<C-k>", function()
+  local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+  local line = vim.api.nvim_get_current_line()
+  if line ~= "" then
+    line = line:sub(0, col)
+    vim.api.nvim_buf_set_lines(0, row - 1, row, false, { line })
+  end
+end, { desc = "Kill line" })
+map("c", "<C-k>", "<C-f>d$<C-c><End>")
 
-  local function set_cc()
-    local win = vim.api.nvim_get_current_win()
-    local pos = vim.api.nvim_win_get_cursor(0)
+local function set_cc()
+  local win = vim.api.nvim_get_current_win()
+  local pos = vim.api.nvim_win_get_cursor(0)
 
-    local col = tostring(pos[2] + 1)
-    local cc = vim.api.nvim_get_option_value("colorcolumn", { win = win })
-    local arr = cc == "" and {} or vim.split(cc, ",")
+  local col = tostring(pos[2] + 1)
+  local cc = vim.api.nvim_get_option_value("colorcolumn", { win = win })
+  local arr = cc == "" and {} or vim.split(cc, ",")
 
-    if vim.tbl_contains(arr, col) then
-      arr = vim.tbl_filter(function(v) return v ~= col end, arr)
-    else
-      table.insert(arr, col)
-    end
-
-    vim.api.nvim_win_set_option(win, "colorcolumn", table.concat(arr, ","))
+  if vim.tbl_contains(arr, col) then
+    arr = vim.tbl_filter(function(v) return v ~= col end, arr)
+  else
+    table.insert(arr, col)
   end
 
-  -- vim.cmd([[highlight ColorColumn guibg=Green]])
-  nmap("<leader>hc", set_cc, { desc = "Hlighlight current column" })
-  nmap("<leader>cl", function() vim.opt.cursorcolumn = not vim.opt.cursorcolumn end, { desc = "Togle cursor column" })
+  vim.api.nvim_win_set_option(win, "colorcolumn", table.concat(arr, ","))
 end
 
-function M.init()
-  M._common()
-  local shared_paste = require("editor.shared_paste")
-  map({ "n", "x" }, ",tee", shared_paste.write, { desc = "Tee" })
-  nmap(",cat", shared_paste.paste, { desc = "Cat" })
-  map({ "n", "x" }, "<C-c><C-c>", require("editor.tmux").send, { desc = "Send selected text to tmux pane" })
-end
+-- vim.cmd([[highlight ColorColumn guibg=Green]])
+nmap("<leader>hc", set_cc, { desc = "Hlighlight current column" })
+nmap("<leader>cl", function() vim.opt.cursorcolumn = not vim.opt.cursorcolumn end, { desc = "Togle cursor column" })
 
-return M
+local shared_paste = require("editor.shared_paste")
+map({ "n", "x" }, ",tee", shared_paste.write, { desc = "Tee" })
+nmap(",cat", shared_paste.paste, { desc = "Cat" })
+map({ "n", "x" }, "<C-c><C-c>", require("editor.tmux").send, { desc = "Send selected text to tmux pane" })
