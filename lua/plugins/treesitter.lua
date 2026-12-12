@@ -4,8 +4,13 @@ local parsers = {
   "query", "regex", "diff", "json", "markdown", "markdown_inline", "toml", "yaml",
 }
 
+local max_highlight_bytes = 1024 * 1024
+
 local function attach(buf, lang)
-  if vim.treesitter.query.get(lang, "highlights") then
+  local bytes = vim.api.nvim_buf_get_offset(buf, vim.api.nvim_buf_line_count(buf))
+  if bytes > max_highlight_bytes then
+    vim.treesitter.stop(buf)
+  elseif vim.treesitter.query.get(lang, "highlights") then
     vim.treesitter.start(buf, lang)
   end
   if vim.treesitter.query.get(lang, "indents") then
