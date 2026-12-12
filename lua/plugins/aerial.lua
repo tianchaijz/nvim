@@ -12,6 +12,9 @@ return {
     dependencies = {
       "nvim-treesitter/nvim-treesitter",
     },
-    config = function(_, opts) require("aerial").setup(opts) end,
+    config = function(_, opts)
+      require("aerial").setup(opts)
+      vim.keymap.set("n", "<leader>aa", "<cmd>AerialToggle<cr>", { desc = "Aerial code outline window" })
+    end,
   },
 }

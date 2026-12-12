@@ -298,21 +298,11 @@ function M.plugin_cmp()
   })
 end
 
-function M._explorer()
-  nmap("<leader>aa", "<cmd>AerialToggle<cr>", { desc = "Aerial code outline window" })
-  nmap("<leader>ee", "<cmd>NvimTreeToggle<cr>", { desc = "NvimTree explorer" })
-
-  local tree_api = require("nvim-tree.api")
-  nmap("<leader>er", tree_api.tree.change_root_to_node, { desc = "Explorer: change root to node" })
-  nmap("<leader>ep", tree_api.tree.change_root_to_parent, { desc = "Explorer: change root to parent" })
-end
-
 function M.init()
   M._common()
   M._comment()
   M._paste()
   M._tmux()
-  M._explorer()
 end
 
 return M
