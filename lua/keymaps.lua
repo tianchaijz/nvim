@@ -13,7 +13,8 @@ nmap("<esc>", "<cmd>nohlsearch<cr>")
 
 -- :help g
 map("x", "$", "g_")
-nmap("G", function() vim.cmd([[normal! Gzz]]) end)
+map("x", "o", "<Esc>'>o", { desc = "Open a line below the selection" })
+nmap("G", "Gzz")
 map("v", "G", "G$")
 
 -- Better up/down
@@ -53,14 +54,13 @@ nmap("[t", vim.cmd.tabprevious, { desc = "Previous tab" })
 
 map("x", "ss", [[y:%s/<C-r>"/g<left><left>/]], { desc = "Visual substitute" })
 
--- It solves the issue, where you want to delete empty line, but dd will override your last yank.
+-- Preserve the last yank when deleting a single blank line.
 -- [src: https://www.reddit.com/r/neovim/comments/w0jzzv/comment/igfjx5y/]
 local function smart_dd()
-  if vim.api.nvim_get_current_line():match("^%s*$") then
+  if vim.v.count1 == 1 and vim.v.register == '"' and vim.api.nvim_get_current_line():match("^%s*$") then
     return '"_dd'
-  else
-    return "dd"
   end
+  return "dd"
 end
 map("n", "dd", smart_dd, { expr = true, desc = "Smart deletion" })
 
