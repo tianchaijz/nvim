@@ -52,7 +52,24 @@ nmap("<leader>bb", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
 nmap("]t", vim.cmd.tabnext, { desc = "Next tab" })
 nmap("[t", vim.cmd.tabprevious, { desc = "Previous tab" })
 
-map("x", "ss", [[y:%s/<C-r>"/g<left><left>/]], { desc = "Visual substitute" })
+map("x", "ss", function()
+  local mode = vim.fn.mode()
+  local lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = mode })
+  if mode == vim.keycode("<C-v>") and #lines > 1 then
+    vim.notify("Select contiguous text to substitute", vim.log.levels.WARN)
+    return "<Esc>"
+  end
+
+  -- Assume plain text. getregion() represents embedded NUL bytes as newlines,
+  -- so a selection containing NUL could match across lines after this join.
+  local text = table.concat(lines, "\n")
+  if not text:find("[^\n]") then return "<Esc>" end
+
+  local pattern = vim.fn.escape(text, "\\/"):gsub("\n", "\\n")
+  -- Keep control bytes and strings like <CR> literal in the returned keys.
+  pattern = pattern:gsub("%c", function(c) return ("\\%%x%02x"):format(c:byte()) end):gsub("<", "<lt>")
+  return "<Esc>:%s/\\V\\C" .. pattern .. "//g<Left><Left>"
+end, { expr = true, desc = "Replace selected text literally" })
 
 -- Preserve the last yank when deleting a single blank line.
 -- [src: https://www.reddit.com/r/neovim/comments/w0jzzv/comment/igfjx5y/]
