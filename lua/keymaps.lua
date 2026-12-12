@@ -102,26 +102,17 @@ map("i", "<C-k>", function()
 end, { desc = "Kill line" })
 map("c", "<C-k>", "<C-f>d$<C-c><End>")
 
-local function set_cc()
-  local win = vim.api.nvim_get_current_win()
-  local pos = vim.api.nvim_win_get_cursor(0)
-
-  local col = tostring(pos[2] + 1)
-  local cc = vim.api.nvim_get_option_value("colorcolumn", { win = win })
-  local arr = cc == "" and {} or vim.split(cc, ",")
-
-  if vim.tbl_contains(arr, col) then
-    arr = vim.tbl_filter(function(v) return v ~= col end, arr)
+nmap("<leader>hc", function()
+  local column = tostring(vim.fn.virtcol("."))
+  local columns = vim.split(vim.wo.colorcolumn, ",", { trimempty = true })
+  if vim.tbl_contains(columns, column) then
+    columns = vim.tbl_filter(function(value) return value ~= column end, columns)
   else
-    table.insert(arr, col)
+    table.insert(columns, column)
   end
-
-  vim.api.nvim_win_set_option(win, "colorcolumn", table.concat(arr, ","))
-end
-
--- vim.cmd([[highlight ColorColumn guibg=Green]])
-nmap("<leader>hc", set_cc, { desc = "Hlighlight current column" })
-nmap("<leader>cl", function() vim.opt.cursorcolumn = not vim.opt.cursorcolumn end, { desc = "Togle cursor column" })
+  vim.wo.colorcolumn = table.concat(columns, ",")
+end, { desc = "Highlight current column" })
+nmap("<leader>cl", function() vim.wo.cursorcolumn = not vim.wo.cursorcolumn end, { desc = "Toggle cursor column" })
 
 local shared_paste = require("editor.shared_paste")
 map({ "n", "x" }, ",tee", shared_paste.write, { desc = "Tee" })
