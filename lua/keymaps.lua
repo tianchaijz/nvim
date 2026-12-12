@@ -143,54 +143,12 @@ function M._common()
   nmap("<leader>cl", function() vim.opt.cursorcolumn = not vim.opt.cursorcolumn end, { desc = "Togle cursor column" })
 end
 
--- https://github.com/jpalardy/vim-slime/blob/db486eaa39f14d130ddf6338aaa02127aa04b272/autoload/slime.vim#L76
-function M._tmux()
-  local paste_file = "/tmp/vim_tmux_paste"
-
-  local cmd_get_curr_pane = { "tmux", "display-message", "-p", "#{pane_index}" }
-  local cmd_get_curr_window = { "tmux", "display-message", "-p", "#I" }
-  local cmd_load_buffer = { "tmux", "load-buffer", paste_file }
-
-  local function send()
-    local curr_pane = vim.fn.systemlist(cmd_get_curr_pane)[1]
-    if curr_pane == "0" then
-      Util.notify("Cannot send to tmux pane(0)", vim.log.levels.ERROR)
-      return
-    end
-
-    local text = Util.get_selection()
-
-    local fd = assert(io.open(paste_file, "w+"))
-    fd:write(text)
-    fd:close()
-
-    local window = vim.fn.systemlist(cmd_get_curr_window)[1]
-    local pane = window .. ".0"
-
-    vim.fn.system(cmd_load_buffer)
-
-    local res = vim.fn.system({ "tmux", "paste-buffer", "-d", "-t", pane })
-
-    local ok = vim.api.nvim_get_vvar("shell_error") == 0
-    if not ok then Util.notify(string.format("Send to tmux pane(%s) failed: %s", pane, res), vim.log.levels.ERROR) end
-
-    -- vim.fn.system({ "tmux", "send-keys", "-t", pane, "Enter" })
-  end
-
-  local function do_send()
-    send()
-    if vim.api.nvim_get_mode().mode ~= "n" then Util.return_to_normal_mode() end
-  end
-
-  map({ "n", "v" }, "<C-c><C-c>", do_send, { desc = "Send selected text to tmux pane" })
-end
-
 function M.init()
   M._common()
   local shared_paste = require("editor.shared_paste")
   map({ "n", "x" }, ",tee", shared_paste.write, { desc = "Tee" })
   nmap(",cat", shared_paste.paste, { desc = "Cat" })
-  M._tmux()
+  map({ "n", "x" }, "<C-c><C-c>", require("editor.tmux").send, { desc = "Send selected text to tmux pane" })
 end
 
 return M
