@@ -236,47 +236,6 @@ function M._comment()
   vmap("<leader>/", function() pkg.toggle.linewise(vim.fn.visualmode()) end, { desc = "Toggle comment for selection" })
 end
 
-function M._git()
-  nmap("<leader>ga", "<cmd>Gitsigns stage_buffer<cr>", { desc = "Git add file" })
-  nmap("<leader>gc", "<cmd>Neogit commit<cr>", { desc = "Git commit" })
-end
-
-M.plugin_neogit = function() return { { "<leader>gn", "<cmd>Neogit<cr>" } } end
-
-M.plugin_gitsigns = function(bufnr)
-  local function buf_nmap(lhs, rhs, opts)
-    opts = opts or {}
-    opts.buffer = bufnr
-    map("n", lhs, rhs, opts)
-  end
-
-  local gs = require("gitsigns")
-
-  buf_nmap("]c", function()
-    if vim.wo.diff then return "]c" end
-    vim.schedule(function() gs.next_hunk() end)
-    return "<Ignore>"
-  end, { expr = true, desc = "Jump to next git hunk" })
-
-  buf_nmap("[c", function()
-    if vim.wo.diff then return "[c" end
-    vim.schedule(function() gs.prev_hunk() end)
-    return "<Ignore>"
-  end, { expr = true, desc = "Jump to previous git hunk" })
-
-  buf_nmap("<leader>gb", function() gs.blame_line() end, { desc = "View git blame" })
-  buf_nmap("<leader>gB", function() gs.blame_line({ full = true }) end, { desc = "View full git blame" })
-
-  buf_nmap("<leader>gp", gs.preview_hunk, { desc = "Preview git hunk" })
-  buf_nmap("<leader>gr", gs.reset_hunk, { desc = "Reset git hunk" })
-  buf_nmap("<leader>gR", gs.reset_buffer, { desc = "Reset git buffer" })
-  buf_nmap("<leader>gs", gs.stage_hunk, { desc = "Stage git hunk" })
-  buf_nmap("<leader>gS", gs.stage_buffer, { desc = "Stage git buffer" })
-  buf_nmap("<leader>gu", gs.undo_stage_hunk, { desc = "Unstage git hunk" })
-  buf_nmap("<leader>gd", gs.diffthis, { desc = "View git diff" })
-  buf_nmap("<leader>gD", function() gs.diffthis("~") end, { desc = "Git diff against last commit" })
-end
-
 function M.plugin_telescope()
   local mod = require("telescope.builtin")
   local find_git_root = Util.find_git_root
@@ -398,7 +357,6 @@ end
 function M.init()
   M._common()
   M._comment()
-  M._git()
   M._paste()
   M._tmux()
   M._explorer()
