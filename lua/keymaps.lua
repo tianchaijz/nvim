@@ -236,45 +236,6 @@ function M._comment()
   vmap("<leader>/", function() pkg.toggle.linewise(vim.fn.visualmode()) end, { desc = "Toggle comment for selection" })
 end
 
-function M.plugin_telescope()
-  local mod = require("telescope.builtin")
-  local find_git_root = Util.find_git_root
-
-  -- Git
-  nmap("<leader>Gb", function() mod.git_branches({ use_file_path = true }) end, { desc = "Git branches" })
-  nmap("<leader>gC", function() mod.git_commits({ use_file_path = true }) end, { desc = "Git commits (repository)" })
-  nmap("<leader>GC", function() mod.git_bcommits({ use_file_path = true }) end, { desc = "Git commits (current file)" })
-  nmap("<leader>gt", function() mod.git_status({ use_file_path = true }) end, { desc = "Git status" })
-
-  nmap("<leader>f<cr>", mod.resume, { desc = "Resume previous search" })
-  nmap("<C-p>", function() mod.find_files({ search_dirs = { find_git_root() } }) end, { desc = "Find files" })
-  nmap("<leader>ff", function() mod.find_files({ search_dirs = { find_git_root() } }) end, { desc = "Find files" })
-  nmap("<leader>f/", mod.current_buffer_fuzzy_find, { desc = "Find words in current buffer" })
-  nmap("<leader><space>", mod.buffers, { desc = "Find buffers" })
-  nmap("<leader>fb", mod.buffers, { desc = "Find buffers" })
-  nmap("<leader>fw", mod.grep_string, { desc = "Find word under cursor" })
-  nmap("<leader>fs", function() mod.live_grep({ search_dirs = { find_git_root() } }) end, { desc = "Find by grep" })
-  nmap(
-    "<leader>fF",
-    function() mod.find_files({ search_dirs = { find_git_root() }, hidden = true, no_ignore = true }) end,
-    { desc = "Find all files" }
-  )
-  nmap(
-    "<leader>fS",
-    function() mod.live_grep({ search_dirs = { find_git_root() }, hidden = true, no_ignore = true }) end,
-    { desc = "Find by grep all files" }
-  )
-  nmap("<leader>f'", mod.marks, { desc = "Find marks" })
-  nmap("<leader>fh", mod.help_tags, { desc = "Find help" })
-  nmap("<leader>ft", mod.builtin, { desc = "Find telescope commands" })
-  nmap("<leader>fC", mod.commands, { desc = "Find commands" })
-  nmap("<leader>fk", mod.keymaps, { desc = "Find keymaps" })
-  nmap("<leader>fm", mod.man_pages, { desc = "Find man" })
-  nmap("<leader>f?", mod.oldfiles, { desc = "Find recently opened files" })
-  nmap("<leader>fo", mod.oldfiles, { desc = "Find recently opened files" })
-  nmap("<leader>fR", mod.registers, { desc = "Find registers" })
-end
-
 function M.plugin_cmp()
   local cmp = require("cmp")
   local luasnip = require("luasnip")
