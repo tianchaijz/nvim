@@ -34,14 +34,5 @@ return {
     },
   },
 
-  {
-    "folke/which-key.nvim",
-    event = "VeryLazy",
-    opts = {
-      plugins = { spelling = true },
-    },
-    disable = { filetypes = { "TelescopePrompt" } },
-  },
-
   { "numToStr/Comment.nvim", opts = {}, lazy = false },
 }

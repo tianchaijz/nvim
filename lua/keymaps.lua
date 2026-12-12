@@ -29,30 +29,6 @@ local function vmap(lhs, rhs, opts) map("v", lhs, rhs, opts) end
 
 local M = {}
 
-function M._which_key()
-  local sections = {
-    ["g"] = { name = "+goto" },
-    ["]"] = { name = "+next" },
-    ["["] = { name = "+prev" },
-    ["<leader>a"] = { name = "+aerial/aligin" },
-    ["<leader>b"] = { name = "+buffer" },
-    ["<leader>c"] = { name = "+code/cursor/copy" },
-    ["<leader>e"] = { name = "+explorer" },
-    ["<leader>g"] = { name = "+git" },
-    ["<leader>h"] = { name = "+help/hlighlight" },
-    ["<leader>s"] = { name = "+search" },
-    ["<leader>t"] = { name = "+toggle" },
-    ["<leader>w"] = { name = "+windows" },
-    ["<leader>S"] = { name = "+session" },
-    ["<leader><tab>"] = { name = "+tabs" },
-  }
-  for _, sec in pairs(sections) do
-    sec._ = "which_key_ignore"
-  end
-
-  require("which-key").register(sections, { mode = { "n", "v" } })
-end
-
 function M._common()
   -- Keymaps for better default experience
   map({ "n", "v" }, "<leader>", "<Nop>")
@@ -420,7 +396,6 @@ function M._explorer()
 end
 
 function M.init()
-  M._which_key()
   M._common()
   M._comment()
   M._git()
