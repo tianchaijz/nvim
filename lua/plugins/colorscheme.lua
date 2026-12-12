@@ -8,6 +8,7 @@ return {
       ColorColumn = { fg = "$black", bg = "#ffb928" },
       CursorColumn = { fg = "$black", bg = "#ffb928" },
       Visual = { fg = "$bg0", bg = "$yellow" },
+      ["@conceal.markdown_inline"] = { fg = "#ffb928" },
     },
   },
   config = function(_, opts)
