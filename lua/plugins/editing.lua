@@ -21,6 +21,11 @@ return {
 
   {
     "kylechui/nvim-surround",
+    -- Load at startup so Visual S works even before the first ys, ds or cs.
+    -- ysiw)   word   → (word)
+    -- ds)     (word) → word
+    -- cs)]    (word) → [word]
+    -- viwS)   word   → (word)
     opts = {},
   },
 
