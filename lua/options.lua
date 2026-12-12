@@ -77,7 +77,7 @@ opt.foldlevel = 99
 opt.foldtext = [[getline(v:foldstart) .. ' …']]
 opt.foldmethod = "expr"
 opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-opt.statuscolumn = [[%!v:lua.require'util.ui'.statuscolumn()]]
+opt.statuscolumn = [[%!v:lua.require'editor.statuscolumn'.render()]]
 
 do
   -- Cursorline highlighting control
